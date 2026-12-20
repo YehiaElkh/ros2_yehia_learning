@@ -1,0 +1,11 @@
+<launch>
+    <node pkg="my_py_pkg" exec="number_publisher" name="my_number_publisher">
+        <remap from="number" to="my_number" />
+        <param name="number" value="7" />
+        <param name="timer_period" value="2.5" />
+        <param from="$(find-pkg-share my_robot_launch_file)/config/number_app.yaml" />
+    </node>
+    <node pkg="my_cpp_pkg" exec="number_counter" name="my_number_counter">
+    <remap from="number" to="my_number" />
+    </node>
+</launch>

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot name="my_robot">
+
+    <material name="blue">
+        <color rgba="0 0 0.5 1" />//on peut mettre la couleur de notre choix(pesonaliser)
+    </material>
+
+    <material name="grey">
+        <color rgba="0.5 0.5 0.5 1" />
+    </material>
+
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <box size="0.6 0.4 0.2" />
+            </geometry>
+            <origin xyz="0 0 0.1" rpy="0 0 0" /> //puisque ona o.2 donc on prend la moitié pour que le centre soit à 0.1
+            <material name="blue" /> //on l'apple ici pour le application de la couleur
+        </visual>
+    </link>
+
+    <link name="second_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.1" length="0.2" />
+            </geometry>
+            <origin xyz="0 0 0.1" rpy="0 0 0" />//translate : on deplace de la moitie de 0.2// deplacer ici le cyn;indre 
+            <material name="grey" />
+        </visual>
+    </link>
+
+
+    <joint name="base_second_joint" type="prismatic">//plusieurs types de joint sont disponibles (revolute, prismatic, fixed, floating, planar, continuous)
+        <parent link="base_link" />
+        <child link="second_link" />
+        <origin xyz="0 0 0.2" rpy="0 0 0"/> //pour eviter les repes qui sont coincede on va modifier en joints et dans la visual
+        <axis xyz=" 1 0 0" />
+        <limit lower="0.0" upper="0.2" effort="100" velocity="100" />
+    </joint>
+
+</robot>

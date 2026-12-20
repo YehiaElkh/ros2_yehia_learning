@@ -1,9 +1,20 @@
+# ROS 2 / Colcon
 build/
 install/
 log/
+
+# Python
 __pycache__/
 *.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
 
 # ROS 2 generated graph files
 frames_*.gv
 frames_*.pdf
+
+# OS
+.DS_Store
